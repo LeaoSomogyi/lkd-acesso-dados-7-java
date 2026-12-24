@@ -2,6 +2,7 @@ package br.com.leaosomogyi.lkd.acessodados;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.endsWith;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -89,7 +90,7 @@ class ProductApiTest extends AbstractApplicationTest {
 
         mvc.perform(get("/api/products/low-stock"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].stock").value(List.of(0, 4)));
+                .andExpect(jsonPath("$[*].stock", contains(0, 4)));
         mvc.perform(get("/api/products/low-stock").param("threshold", "0")).andExpect(jsonPath("$", hasSize(0)));
         mvc.perform(get("/api/products/low-stock").param("threshold", "100000")).andExpect(jsonPath("$", hasSize(3)));
     }
