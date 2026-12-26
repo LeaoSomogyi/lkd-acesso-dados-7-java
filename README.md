@@ -532,7 +532,12 @@ máximo e os coletores no startup, e o CI confere.
 
 ### Resultados
 
-_(preenchido após a validação local)_
+| Rodada | req/s (mín–máx) | p50 | p95 | p99 | p95 por operação (página / busca / get / stats / movimento) |
+|---|---|---|---|---|---|
+| Fria (mediana usada no artigo) | 1.957 (1.647–2.076) | 6,2 ms | 92,2 ms | 190,2 ms | 87,7 / 89,2 / 79,4 / 187,9 / 81,1 ms |
+| Quente | 7.554 (7.262–7.770) | 4,1 ms | 23,7 ms | 59,0 ms | 24,9 / 27,6 / 15,9 / 37,2 / 10,5 ms |
+
+Medianas das rodadas 2 a 5 (5 rodadas, `down -v` entre elas; a quente é a segunda carga no mesmo container), 25/12/2026, Apple M5 **na bateria**, Docker 29.9.3, k6 v2.4.0, 2 CPUs e 1 GB por app, Java 25.0.5 (G1) e Spring Boot 4.2.1. Estoque dos 5 produtos disputados de volta a 100 em todas as cargas, sem erro HTTP.
 
 ---
 
